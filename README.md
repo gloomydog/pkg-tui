@@ -40,7 +40,7 @@ It links against libalpm, so rebuild it when a major pacman update changes the s
 | `L` | Switch between Japanese and English |
 | `?` / `q` | Help / quit |
 
-The UI starts in Japanese: press `Esc`, then `L`, for English. The choice is saved in `~/.config/pkg-tui/lang`.
+The UI is in English by default; press `L` in a list for Japanese. The choice is saved in `~/.config/pkg-tui/lang`.
 
 Set `PKG_TUI_HELPER=paru` to choose the helper yourself.
 

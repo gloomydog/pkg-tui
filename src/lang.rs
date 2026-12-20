@@ -1,4 +1,4 @@
-//! UI language: Japanese by default, English on request.
+//! UI language: English by default, Japanese on request.
 
 use std::{
     env, fs, io,
@@ -6,7 +6,7 @@ use std::{
     sync::atomic::{AtomicBool, Ordering::Relaxed},
 };
 
-static ENGLISH: AtomicBool = AtomicBool::new(false);
+static ENGLISH: AtomicBool = AtomicBool::new(true);
 
 pub fn t(ja: &'static str, en: &'static str) -> &'static str {
     if ENGLISH.load(Relaxed) { en } else { ja }
@@ -35,7 +35,7 @@ fn file() -> Option<PathBuf> {
 /// Restore the saved choice.
 pub fn load() {
     let saved = file().and_then(|f| fs::read_to_string(f).ok());
-    ENGLISH.store(saved.is_some_and(|s| s.trim() == "en"), Relaxed);
+    ENGLISH.store(saved.is_none_or(|s| s.trim() != "ja"), Relaxed);
 }
 
 /// Switch language and remember it.

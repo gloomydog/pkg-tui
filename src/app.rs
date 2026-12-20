@@ -826,7 +826,7 @@ mod tests {
         a.key(KeyCode::Esc.into());
         press(&mut a, "3");
         assert!(press(&mut a, "i").is_none());
-        assert!(a.status.contains("部分アップグレード"));
+        assert!(a.status.contains("partial upgrade"));
         let Some(Action::Run(c)) = press(&mut a, "ji") else { panic!() };
         assert_eq!(c[0].args, ["-S", "aur/yay"]);
     }
