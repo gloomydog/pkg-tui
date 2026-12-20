@@ -1,16 +1,24 @@
 # pkg-tui
 
+日本語 | [English](README.en.md)
+
 pacman / AUR の軽量 TUI フロントエンド。
+
+![公式リポジトリと AUR の検索](docs/search-ja.png)
 
 - **検索**: 公式リポジトリは入力ごとに即時、AUR は入力が止まると自動で検索
 - **インストール済み一覧**: 明示的 / 外部(AUR) / 孤児の絞り込み、サイズ順
 - **更新確認**: root 不要。`checkupdates` と同様に専用の DB コピーを同期し、AUR も同時に確認
 - **AUR ファイルのプレビュー**: PKGBUILD に加え、root で実行される `.install` (黄色で強調)、パッチなど全ファイルを `Tab` で切替。不可視文字・双方向制御文字は `<U+202E>` のように表示
 
+![.install の表示](docs/install-ja.png)
+
 公式リポジトリのパッケージは `sudo pacman -S` で直接、AUR は yay / paru でインストールします。混在して選択した場合は公式 → AUR の順に実行し、失敗したらそこで止まります。削除と全体更新は yay / paru (なければ `sudo pacman`) です。いずれも前面で起動し、確認はそちらに任せます。
 
 ## ビルド
 
+    git clone https://github.com/gloomydog/pkg-tui
+    cd pkg-tui
     cargo build --release
     install -Dm755 target/release/pkg-tui ~/.local/bin/pkg-tui
 
