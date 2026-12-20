@@ -3,6 +3,8 @@ name = "pkg-tui"
 version = "0.1.0"
 edition = "2024"
 description = "Lightweight TUI front end for pacman and the AUR"
+license = "MIT"
+repository = "https://github.com/gloomydog/pkg-tui"
 
 [dependencies]
 alpm = "5"
