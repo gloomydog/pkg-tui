@@ -1,0 +1,22 @@
+[package]
+name = "pkg-tui"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight TUI front end for pacman and the AUR"
+
+[dependencies]
+alpm = "5"
+# libcurl is already a pacman dependency: link it instead of bundling a TLS stack.
+curl = { version = "0.4", default-features = false }
+libc = "0.2"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-width = "0.2.3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
